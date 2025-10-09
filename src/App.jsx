@@ -757,7 +757,7 @@ const GraphView = ({ graph, visitedNodes, darkMode, isWeighted = false, graphDat
   };
 
   return (
-    <svg width="600" height="400" style={{ margin: '2rem auto', display: 'block' }}>
+    <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet">
       {renderEdges()}
       {Object.keys(positions).map(node => {
         const nodeNum = parseInt(node);
@@ -1160,13 +1160,14 @@ const App = () => {
         </div>
       );
     } else if (category === 'tree') {
-      return (
-        <div className="tree-visualization">
-          <svg width="600" height="400" style={{ margin: '2rem auto', display: 'block' }}>
-            <TreeNode node={treeData} visitedNodes={visitedNodes} darkMode={darkMode} x={300} y={50} />
-          </svg>
-        </div>
-      );
+  return (
+    <div className="tree-visualization">
+      {/* 👇 CHANGED: Removed fixed width/height, added viewBox */}
+      <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet">
+        <TreeNode node={treeData} visitedNodes={visitedNodes} darkMode={darkMode} x={300} y={50} />
+      </svg>
+    </div>
+  );
     } else if (category === 'graph') {
       return (
         <div className="graph-visualization">
@@ -1308,7 +1309,7 @@ const App = () => {
 
         .main-container {
           display: flex;
-          height: calc(100vh - 73px);
+          height: calc(100vh - 73px); /* Adjusted for navbar height */
           overflow: hidden;
         }
 
@@ -1319,6 +1320,7 @@ const App = () => {
           border-right: 1px solid rgba(255, 255, 255, 0.1);
           transition: all 0.3s ease;
           overflow-y: auto;
+          flex-shrink: 0; /* Prevents sidebar from shrinking */
         }
 
         .dark .sidebar {
@@ -1333,6 +1335,7 @@ const App = () => {
           width: 0;
           padding: 0;
           opacity: 0;
+          border-right: none;
         }
 
         .section-title {
@@ -1442,29 +1445,21 @@ const App = () => {
           background: rgba(255, 255, 255, 0.7);
         }
 
-        .visualization-area {
+        .visualization-area,
+        .tree-visualization,
+        .graph-visualization {
           min-height: 400px;
           display: flex;
           align-items: flex-end;
           justify-content: center;
           gap: 4px;
           padding: 2rem;
+          border-radius: 15px; /* Added for consistency */
         }
-
-        .tree-visualization {
-          min-height: 400px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 2rem;
-        }
-
+        
+        .tree-visualization,
         .graph-visualization {
-          min-height: 400px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 2rem;
+          align-items: center; /* Override for non-bar visualizations */
         }
 
         .bar {
@@ -1590,6 +1585,7 @@ const App = () => {
           cursor: pointer;
           display: flex;
           align-items: center;
+          justify-content: center; /* Center button content */
           gap: 0.5rem;
           transition: all 0.3s ease;
           font-size: 0.95rem;
@@ -1628,6 +1624,7 @@ const App = () => {
           opacity: 0.5;
           cursor: not-allowed;
           transform: none !important;
+          box-shadow: none !important;
         }
 
         .btn-small {
@@ -1637,7 +1634,7 @@ const App = () => {
 
         .info-panel {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* Adjusted minmax for better fit */
           gap: 1rem;
         }
 
@@ -1678,7 +1675,8 @@ const App = () => {
           border: 1px solid rgba(255, 255, 255, 0.1);
           backdrop-filter: blur(10px);
           font-size: 1rem;
-          width: 200px;
+          width: 100%; /* Make search input full width within its container */
+          max-width: 250px; /* Set a max-width */
         }
 
         .dark .search-input {
@@ -1743,47 +1741,9 @@ const App = () => {
           font-weight: 500;
         }
 
-        @media (max-width: 768px) {
-          .sidebar {
-            position: fixed;
-            left: 0;
-            top: 73px;
-            height: calc(100vh - 73px);
-            z-index: 50;
-            width: 280px;
-            transform: translateX(-100%);
-          }
-
-          .sidebar.closed {
-            transform: translateX(-100%);
-          }
-
-          .sidebar:not(.closed) {
-            transform: translateX(0);
-            opacity: 1;
-          }
-
-          .content {
-            padding: 1rem;
-          }
-
-          .control-group {
-            flex-direction: column;
-            align-items: stretch;
-          }
-
-          .bar {
-            max-width: 20px;
-          }
-        }
-
         @keyframes pulse {
-          0%, 100% {
-            opacity: 1;
-          }
-          50% {
-            opacity: 0.5;
-          }
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.5; }
         }
 
         @keyframes fadeIn {
@@ -1794,7 +1754,330 @@ const App = () => {
         .pulse {
           animation: pulse 1s infinite;
         }
-      `}</style>
+
+        /* --- Responsive Design --- */
+
+        /* Laptops and Large Tablets */
+        @media (max-width: 1024px) {
+          .sidebar {
+            width: 250px;
+          }
+          .content {
+            padding: 1.5rem;
+          }
+          .glass-card {
+            padding: 1.5rem;
+          }
+          .visualization-area,
+          .tree-visualization,
+          .graph-visualization {
+            padding: 1.5rem;
+          }
+        }
+        
+        /* Tablets */
+        @media (max-width: 768px) {
+          .main-container {
+            flex-direction: column;
+            height: auto;
+          }
+        
+          .sidebar {
+            position: fixed;
+            left: 0;
+            top: 65px; /* Adjust based on new navbar height */
+            height: calc(100% - 65px);
+            z-index: 999;
+            width: 280px;
+            transform: translateX(-100%);
+            border-right: 1px solid rgba(255, 255, 255, 0.1); /* Ensure border is visible */
+          }
+        
+          .sidebar.closed {
+            transform: translateX(-100%);
+            width: 280px; /* Keep width for animation */
+            padding: 2rem;
+            opacity: 1;
+          }
+        
+          .sidebar:not(.closed) {
+            transform: translateX(0);
+          }
+        
+          .content {
+            padding: 1.5rem 1rem;
+            width: 100%;
+          }
+        
+          .navbar {
+            padding: 0.75rem 1.5rem;
+          }
+          
+          .main-container {
+            height: calc(100vh - 65px); /* Recalculate based on navbar height */
+          }
+          
+          .logo {
+            font-size: 1.25rem;
+          }
+        
+          .control-group {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 1.5rem;
+          }
+
+          .slider {
+            min-width: 100%;
+          }
+
+          .bar {
+            max-width: 30px;
+          }
+
+          .visualization-area,
+          .tree-visualization,
+          .graph-visualization {
+            min-height: 350px;
+          }
+
+          .info-value {
+            font-size: 1.25rem;
+          }
+        }
+
+        /* Mobile Phones */
+        @media (max-width: 480px) {
+          .navbar {
+            padding: 0.75rem 1rem;
+          }
+
+          .main-container {
+            height: calc(100vh - 65px);
+          }
+
+          .sidebar {
+            top: 65px;
+            height: calc(100% - 65px);
+            width: 80vw; /* Make sidebar take most of the screen width */
+          }
+        
+          .sidebar.closed {
+            width: 80vw;
+          }
+
+          .content {
+            padding: 1rem;
+            gap: 1rem;
+          }
+
+          .glass-card {
+            padding: 1rem;
+            border-radius: 15px;
+          }
+          
+          .visualization-area,
+          .tree-visualization,
+          .graph-visualization {
+            min-height: 280px;
+            padding: 1rem;
+            gap: 2px;
+          }
+
+          .bar {
+            max-width: 20px;
+          }
+          
+          .bar > span {
+            font-size: 0.7rem;
+            bottom: 2px;
+          }
+          
+          .btn {
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+          }
+
+          .step-controls {
+            gap: 0.5rem;
+          }
+        }
+          @media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .nav-controls {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .search-input {
+    max-width: 180px;
+  }
+
+  .logo {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .nav-controls {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+    .visualization-area,
+.tree-visualization,
+.graph-visualization {
+  min-height: 400px;
+  display: flex;
+  align-items: center;        
+  justify-content: center;
+  gap: 4px;
+  padding: 2rem;
+  border-radius: 15px;
+  overflow: auto;              
+  max-height: 600px;           
+  width: 100%;
+}
+
+
+.tree-visualization svg,
+.graph-visualization svg {
+  max-width: none;            
+  height: auto;
+}
+
+
+.tree-visualization::-webkit-scrollbar,
+.graph-visualization::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.tree-visualization::-webkit-scrollbar-thumb,
+.graph-visualization::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  border-radius: 10px;
+}
+
+
+
+.tree-visualization,
+.graph-visualization {
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 1rem;
+  border-radius: 15px;
+  overflow: auto;
+  max-height: 600px;
+  width: 100%;
+}
+
+.tree-visualization svg,
+.graph-visualization svg {
+  max-width: none;
+  min-width: 400px;
+  height: auto;
+}
+
+.tree-visualization::-webkit-scrollbar,
+.graph-visualization::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.tree-visualization::-webkit-scrollbar-thumb,
+.graph-visualization::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  border-radius: 10px;
+}
+
+
+@media (max-width: 480px) {
+  .controls-panel {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .control-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .control-group input,
+  .control-group button {
+    flex: 1 1 auto;
+    min-width: 120px;
+  }
+}
+
+.visualization-area,
+.tree-visualization,
+.graph-visualization {
+  min-height: 300px;
+  max-height: 70vh;         
+  display: flex;
+  align-items: center;      
+  justify-content: center;
+  padding: 1rem;
+  overflow: auto;           
+  flex-wrap: wrap;
+}
+
+
+.tree-visualization svg,
+.graph-visualization svg {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+
+.bar {
+  max-width: min(50px, 8vw);  
+}
+
+
+@media (max-width: 480px) {
+  .visualization-area,
+  .tree-visualization,
+  .graph-visualization {
+    min-height: 220px;
+    max-height: 60vh;
+    padding: 0.5rem;
+    gap: 2px;
+  }
+
+  .bar {
+    max-width: min(25px, 6vw);
+  }
+}
+}
+`}</style>
 
       <nav className="navbar">
         <div className="logo">
