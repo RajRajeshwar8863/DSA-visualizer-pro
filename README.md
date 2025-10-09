@@ -62,3 +62,36 @@ This project showcases **DSA skills + React development + UI/UX expertise** in o
 ```bash
 git clone https://github.com/your-username/react-dsa-visualizer.git
 cd react-dsa-visualizer
+Install dependencies
+
+bash
+npm install
+Run the project
+
+bash
+npm start
+Open http://localhost:3000 in your browser.
+
+🎯 Usage
+Select category (Sorting, Searching, Trees, Graphs)
+
+Choose an algorithm
+
+Generate random dataset or enter custom input
+
+Use step controls to navigate through algorithm steps
+
+Observe highlighted nodes/bars/edges for comparisons, swaps, or visits
+
+Use export features to save GIFs or JSON of the current state
+
+🔧 Tech Stack
+React.js
+
+JavaScript (ES6+)
+
+Lucide-React icons
+
+CSS & Tailwind (optional)
+
+Functional components & hooks for state management
