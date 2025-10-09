@@ -1,16 +1,127 @@
-# React + Vite
+React DSA Visualizer 🔥💻
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A fully interactive React-based visualization app for Data Structures & Algorithms. This project allows users to learn, experiment, and visualize sorting algorithms, searching algorithms, tree and graph traversals, and advanced graph algorithms with real-time, step-by-step animations.
 
-Currently, two official plugins are available:
+This project showcases DSA skills + React development + UI/UX expertise in one comprehensive app.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🌟 Features
+Sorting Algorithms
 
-## React Compiler
+Bubble Sort
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Selection Sort
 
-## Expanding the ESLint configuration
+Insertion Sort
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Merge Sort
+
+Quick Sort
+
+Searching Algorithms
+
+Linear Search
+
+Binary Search
+
+Tree Traversals
+
+Preorder Traversal
+
+Inorder Traversal
+
+Postorder Traversal
+
+Level Order Traversal
+
+Interactive tree creation (add/remove nodes)
+
+Graph Traversals & Algorithms
+
+BFS (Breadth-First Search)
+
+DFS (Depth-First Search)
+
+Dijkstra’s Algorithm
+
+Bellman-Ford Algorithm
+
+Prim’s MST
+
+Kruskal’s MST
+
+Interactive graph creation (add/remove nodes & weighted edges)
+
+Advanced Features
+
+Custom input for arrays, trees, and graphs
+
+Step-by-step visualization controls (Next, Previous, Slider)
+
+Smooth animations for swaps, node visits, and traversal paths
+
+Node labels & edge weights clearly shown
+
+Zoom & pan for large datasets
+
+Educational mode: step explanations and "Predict Next Step" quizzes
+
+Export & Share: GIF/MP4 export, JSON export, shareable links
+
+Optimized for large datasets (1000+ nodes/bars)
+
+⚡ Project Highlights
+
+Interactive: Drag & drop nodes, add/remove nodes, add weighted edges
+
+Educational: Step explanations in plain English
+
+Performance Optimized: Smooth UI for large datasets using React hooks
+
+Blends DSA + Development: Demonstrates both algorithmic understanding and practical frontend skills
+
+📦 Installation & Setup
+
+Clone the repository
+
+git clone https://github.com/your-username/react-dsa-visualizer.git
+cd react-dsa-visualizer
+
+
+Install dependencies
+
+npm install
+
+
+Run the project
+
+npm start
+
+
+Open http://localhost:3000
+ to view it in your browser.
+
+🎯 Usage
+
+Select category (Sorting, Searching, Trees, Graphs)
+
+Choose an algorithm
+
+Generate random dataset or enter custom input
+
+Use step controls to navigate through algorithm steps
+
+Observe highlighted nodes/bars for comparisons, swaps, or visits
+
+Use export features to save GIFs or JSON of the current state
+
+🔧 Tech Stack
+
+React.js
+
+JavaScript (ES6+)
+
+Lucide-React icons
+
+CSS & Tailwind (optional)
+
+Functional components & hooks for state management
