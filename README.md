@@ -1,4 +1,4 @@
-# React DSA Visualizer 🔥💻
+# React DSA Visualizer 💻
 
 A fully interactive **React-based visualization app** for **Data Structures & Algorithms (DSA)**.  
 This project allows users to **learn, experiment, and visualize sorting algorithms, searching algorithms, tree and graph traversals, and advanced graph algorithms** with **real-time, step-by-step animations**.  
